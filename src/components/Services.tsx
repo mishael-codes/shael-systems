@@ -44,7 +44,7 @@ const packages = [
   {
     icon: ShoppingCart,
     name: "E-Commerce Websites",
-    price: "Starting from $5,000",
+    price: "Starting from $2,500",
     description:
       "Give your products a credible storefront that turns browsing into completed orders.",
     features: [
@@ -58,7 +58,7 @@ const packages = [
   {
     icon: Code2,
     name: "Custom Web Development",
-    price: "Starting from $8,000",
+    price: "Starting from $3,000",
     description:
       "Build the dashboard, portal, or web application your business actually needs.",
     features: [

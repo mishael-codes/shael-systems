@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Compass } from "lucide-react";
+import { SITE_TAGLINE } from "../site";
 
 export function NotFound() {
   useEffect(() => {
     const prev = document.title;
-    document.title = "404 — Page Not Found | Shael Systems";
+    document.title = `404 — Page Not Found | ${SITE_TAGLINE}`;
     return () => { document.title = prev; };
   }, []);
 

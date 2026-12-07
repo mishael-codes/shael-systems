@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
 import type { ResultItem } from "../data/caseStudies";
 import { caseStudies } from "../data/caseStudies";
+import { SITE_TAGLINE } from "../site";
 import {
   ArrowLeft,
   Calendar,
@@ -29,8 +30,8 @@ export function CaseStudy() {
 
     const BASE_URL = "https://shaelsystems.com";
     const url = `${BASE_URL}/case-study/${project.id}`;
-    const title = `${project.title} Case Study | Shael Systems`;
-    const description = project.subtitle;
+    const title = `${project.title} Case Study | ${SITE_TAGLINE}`;
+    const description = SITE_TAGLINE;
     const image = `${BASE_URL}${project.image}`;
 
     // --- helpers ---

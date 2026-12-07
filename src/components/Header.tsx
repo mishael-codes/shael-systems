@@ -36,6 +36,12 @@ export function Header({ onMockupClick }: { onMockupClick: () => void }) {
           >
             Landing pages
           </a>
+          <Link
+            to="/about"
+            className="text-sm text-slate-600 transition-colors hover:text-blue-600"
+          >
+            About
+          </Link>
           <a
             href="#services"
             onClick={(e) => {
@@ -93,6 +99,13 @@ export function Header({ onMockupClick }: { onMockupClick: () => void }) {
             className="text-slate-700"
           >
             Landing pages
+          </Link>
+          <Link
+            to="/about"
+            onClick={() => setIsMenuOpen(false)}
+            className="text-slate-700"
+          >
+            About
           </Link>
           <a
             href="#services"

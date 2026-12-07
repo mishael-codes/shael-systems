@@ -16,6 +16,48 @@ import { CaseStudy } from "./components/CaseStudy";
 import { NotFound } from "./components/NotFound";
 import { MockupModal } from "./components/MockupModal";
 import { PrivacyPolicy, TermsOfService } from "./components/LegalPages";
+import { About } from "./components/About";
+import { SITE_TAGLINE } from "./site";
+
+function PageMetadata() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const pageName =
+      pathname === "/about"
+        ? "About"
+        : pathname === "/landing-pages"
+          ? "Landing Pages"
+          : pathname === "/privacy-policy"
+            ? "Privacy Policy"
+            : pathname === "/terms-of-service"
+              ? "Terms of Service"
+              : pathname === "/"
+                ? ""
+                : "Shael Systems";
+    const title = pageName ? `${pageName} | ${SITE_TAGLINE}` : `Shael Systems | ${SITE_TAGLINE}`;
+    document.title = title;
+
+    const description = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    );
+    description?.setAttribute("content", SITE_TAGLINE);
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:title"]')
+      ?.setAttribute("content", title);
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:description"]')
+      ?.setAttribute("content", SITE_TAGLINE);
+    document
+      .querySelector<HTMLMetaElement>('meta[name="twitter:title"]')
+      ?.setAttribute("content", title);
+    document
+      .querySelector<HTMLMetaElement>('meta[name="twitter:description"]')
+      ?.setAttribute("content", SITE_TAGLINE);
+  }, [pathname]);
+
+  return null;
+}
 
 function ScrollToHashElement() {
   const { hash, pathname } = useLocation();
@@ -88,6 +130,7 @@ export default function App() {
     <div className="min-h-screen bg-background text-foreground">
       <Header onMockupClick={() => setIsMockupModalOpen(true)} />
       <ScrollToHashElement />
+      <PageMetadata />
       <main>
         <Routes>
           <Route
@@ -97,6 +140,7 @@ export default function App() {
             }
           />
           <Route path="/landing-pages" element={<LandingPages />} />
+          <Route path="/about" element={<About />} />
           <Route path="/case-study/:id" element={<CaseStudy />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />

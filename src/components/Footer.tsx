@@ -1,6 +1,7 @@
 import { Mail, Phone } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { SITE_TAGLINE } from "../site";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,7 +14,7 @@ export function Footer() {
           <div>
             <h3 className="text-2xl font-bold text-white mb-4">Shael Systems</h3>
             <p className="text-gray-400 mb-4">
-              Building thoughtful digital products that help businesses grow with confidence.
+              {SITE_TAGLINE}
             </p>
           </div>
 
@@ -21,6 +22,11 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4">Quick Links</h4>
             <ul className="space-y-2">
+              <li>
+                <Link to="/about" className="hover:text-white transition-colors">
+                  About
+                </Link>
+              </li>
               <li>
                 <a href="#services" className="hover:text-white transition-colors">
                   Services

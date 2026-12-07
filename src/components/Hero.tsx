@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { Button } from "./ui/button";
+import { SITE_TAGLINE } from "../site";
 
 export function Hero({ onMockupClick }: { onMockupClick: () => void }) {
   const handleWhatsApp = () => window.open("https://wa.me/+2348067575432?text=Hi, I'm interested in your web services", "_blank");
@@ -12,7 +13,7 @@ export function Hero({ onMockupClick }: { onMockupClick: () => void }) {
             Digital experiences for ambitious businesses
           </p>
           <h1 className="max-w-3xl text-3xl font-semibold leading-[0.98] text-slate-950 sm:text-5xl lg:text-7xl">
-            High-converting websites and web apps built to grow your business.
+            {SITE_TAGLINE}
           </h1>
           <p className="mx-auto mt-8 max-w-xl text-lg leading-8 text-slate-600 lg:mx-0">
             Shael Systems creates custom sites and booking pages for local
