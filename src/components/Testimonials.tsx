@@ -32,7 +32,7 @@ export function Testimonials() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 mx-auto max-w-4xl">
           {testimonials.map((testimonial, index) => (
             <Card key={index} className="p-8 hover:shadow-lg transition-shadow">
               {/* Stars */}
